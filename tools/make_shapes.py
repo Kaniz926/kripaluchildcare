@@ -66,41 +66,24 @@ def lungsT(p):
     g=np.abs(p[:,1]-.42+.12*np.abs(p[:,0])); t[(g<.045)&(p[:,0]<0)&(p[:,2]>0)]=1.35
     w=np.minimum(tube(p,TR),np.minimum(tube(p,BR[0]),tube(p,BR[1])))<.03
     t[w]=np.where(np.sin(p[w,1]*38)>-.1,2,1.5); return t
-# ---- sitting infant, waving
-HAND=[(-1.12,.46,.22)]
-def baby(p):
+# ---- teddy bear
+def teddy(p):
     q=p.copy(); q[:,0]=np.abs(q[:,0])
-    h=smin(ell(p,(0,.82,-.02),(.74,.72,.7)),ell(q,(.3,.56,.26),(.36,.3,.36)),.12)
-    h=smin(h,ell(p,(0,.36,.32),(.24,.13,.24)),.1)
-    h=smin(h,ell(q,(.75,.74,-.04),(.1,.17,.12)),.04); h=smin(h,ell(p,(0,.69,.71),(.085,.065,.075)),.04)
-    h=np.minimum(h,ell(q,(.27,.87,.575),(.115,.14,.095)))
-    h=smin(h,tube(p,[(.02,1.48,.1,.09),(.04,1.66,.16,.075),(.16,1.7,.26,.06),(.17,1.6,.33,.05)]),.05)
-    b=ell(p,(0,-.42,0),(.58,.7,.5))
-    b=smin(b,cap(p,(.44,-.1,.05),(.76,-.5,.34),.21,.16),.06); b=smin(b,cap(p,(-.44,-.08,.05),(-1.0,.3,.18),.21,.15),.06)
-    b=smin(b,np.linalg.norm(p-A((.79,-.57,.42)),axis=1)-.17,.03)
-    hd=ell(p,HAND[0],(.16,.17,.12))
-    for x,y in((-1.25,.62),(-1.16,.68),(-1.06,.67)): hd=smin(hd,cap(p,(x*.6-.45,y*.6+.18,.22),(x,y,.24),.06,.05),.015)
-    hd=smin(hd,cap(p,(-1.02,.44,.24),(-.93,.56,.28),.06,.05),.02); b=smin(b,hd,.03)
-    l=smin(cap(q,(.28,-.86,.08),(.64,-1.0,.72),.29,.19),ell(q,(.68,-.88,.88),(.16,.25,.13)),.05)
-    for x,y,r in((.56,-.65,.075),(.66,-.62,.06),(.745,-.65,.053),(.81,-.7,.048)): l=smin(l,np.linalg.norm(q-A((x,y,.92)),axis=1)-r,.015)
-    return smin(smin(b,l,.07),h,.03)
-def babyT(p):                   # 0 skin, 1 blush, 2 dark, 3 crimson, 4 white
-    q=p.copy(); q[:,0]=np.abs(q[:,0]); t=np.zeros(len(p)); x,y,z=p[:,0],p[:,1],p[:,2]
-    head=y>.24
-    t=np.maximum(t,np.where(head&(z>.2),.9*np.exp(-((q[:,0]-.42)/.13)**2-((y-.6)/.11)**2),0))
-    leg=np.minimum(cap(q,(.28,-.86,.08),(.64,-1.0,.72),.29,.19),ell(q,(.68,-.88,.88),(.16,.25,.13)))<.05
-    body=(ell(p,(0,-.42,0),(.58,.7,.5))<.05)|(cap(p,(.44,-.1,.05),(.62,-.32,.21),.21,.18)<.04)|(cap(p,(-.44,-.08,.05),(-.76,.14,.12),.21,.175)<.04)
-    t[~head&((body&~(leg&(z>.46)))|(leg&(z<.46)))]=4
-    t[~head&(np.abs(cap(p,(0,.32,.02),(0,.2,.04),.3,.3))<.035)]=3
-    t[leg&(z>.95)&(np.hypot((q[:,0]-.68)/.1,(y+.93)/.15)<1)]=.8
-    X,Y=x/.17,(y+.36)/.17; t[(z>.25)&((X*X+Y*Y-1)**3-X*X*Y**3<0)]=3
-    line=1.2+.1*np.cos(x*5)-.55*np.clip(-z+.12,0,.8); t[(y>line)&head]=2
-    t[(tube(p,[(.02,1.48,.1,.09),(.04,1.66,.16,.075),(.16,1.7,.26,.06),(.17,1.6,.33,.05)])<.03)]=2
-    t[ell(q,(.27,.87,.575),(.115,.14,.095))<.012]=2
-    for e in(-.235,.305): t[(np.hypot(x-e,y-.925)<.05)&(z>.5)]=4
-    t[ell(p,(0,.69,.71),(.085,.065,.075))<.02]=.45
-    t[(y>.375+3.1*x*x)&(y<.475+1.3*x*x)&(q[:,0]<.24)&(z>.5)]=3
-    return t
+    m=smin(ell(p,(0,.85,0),(.8,.7,.68)),ell(q,(.6,1.42,-.02),(.29,.29,.17)),.06)
+    m=smin(m,ell(p,(0,.64,.55),(.36,.27,.27)),.05); b=ell(p,(0,-.45,0),(.72,.82,.62))
+    b=smin(b,cap(q,(.4,-1.0,.2),(.62,-1.14,.8),.31,.31),.08)
+    b=smin(b,cap(p,(.58,0,.1),(.86,-.62,.36),.24,.23),.06); b=smin(b,cap(p,(-.58,0,.1),(-1.24,.5,.28),.23,.24),.06)
+    m=smin(m,b,.05); m=np.minimum(m,np.minimum(ell(p,(0,.78,.8),(.15,.1,.09)),ell(q,(.3,1.0,.6),(.11,.12,.1))))
+    return np.minimum(m,np.minimum(ell(q,(.24,.12,.66),(.23,.17,.12)),ell(p,(0,.12,.7),(.09,.1,.1))))
+def teddyT(p):
+    q=p.copy(); q[:,0]=np.abs(q[:,0]); t=np.zeros(len(p))
+    t[ell(p,(0,.64,.55),(.36,.27,.27))<.02]=1; t[(ell(q,(.6,1.42,.17),(.17,.17,.1))<.02)]=1
+    t[(ell(p,(0,-.45,.5),(.46,.5,.3))<.02)&(p[:,2]>.3)]=1; t[(q[:,0]>.35)&(p[:,2]>1.02)&(p[:,1]<-.8)]=1
+    mouth=np.abs(p[:,1]-(.53+.9*p[:,0]**2)); t[(mouth<.024)&(q[:,0]<.2)&(p[:,2]>.6)]=2; t[(q[:,0]<.022)&(p[:,1]>.53)&(p[:,1]<.72)&(p[:,2]>.7)]=2
+    t[np.minimum(ell(p,(0,.78,.8),(.15,.1,.09)),ell(q,(.3,1.0,.6),(.11,.12,.1)))<.015]=2
+    for x in(-.33,.27): t[np.linalg.norm((p-A((x,1.05,.69)))[:,:2],axis=1)<np.where(p[:,2]>.5,.034,0)]=1
+    t[np.linalg.norm((p-A((-.05,.82,.88)))[:,:2],axis=1)<np.where(p[:,2]>.8,.03,0)]=1
+    t[np.minimum(ell(q,(.24,.12,.66),(.23,.17,.12)),ell(p,(0,.12,.7),(.09,.1,.1)))<.02]=3; return t
 # ---- newborn feet, soles facing us
 TOES=[(.27,1.16,.05,.215),(.58,1.2,.05,.145),(.79,1.09,.04,.13),(.96,.93,.02,.12),(1.09,.73,0,.108)]
 def feetq(p):
@@ -169,12 +152,12 @@ def sample(f,T):
         if len(k)>N: lo=r
         else: hi=r
     k=pick(hi); print(f.__name__,len(p),len(k),round(hi,4))
-    q=p[k]; s=np.full(len(q),hi*(1. if f is baby else .8))*rng.uniform(.9,1.08,len(q)); t=T(q)
+    q=p[k]; s=np.full(len(q),hi*.8)*rng.uniform(.9,1.08,len(q)); t=T(q)
     ex=N-len(q); j=rng.integers(0,len(q),ex); q=np.vstack([q,q[j]*.97]); s=np.r_[s,np.full(ex,hi*.4)]; t=np.r_[t,t[j]]
     o=np.argsort(q[:,1]+rng.normal(0,.12,N)); return q[o],s[o],t[o]
 out=[]
-for f,T in((baby,babyT),(feet,feetT),(heart,heartT),(lungs,lungsT),(giraffe,giraffeT),(steth,stethT)):
+for f,T in((teddy,teddyT),(feet,feetT),(heart,heartT),(lungs,lungsT),(giraffe,giraffeT),(steth,stethT)):
     q,s,t=sample(f,T); q=q-A((0,(q[:,1].max()+q[:,1].min())/2,0))
-    out.append(np.c_[q*12000,s*200000,t*8000].round().astype('<i2'))
+    out.append(np.c_[q*12000,s*200000,t*10000].round().astype('<i2'))
 b=base64.b64encode(np.stack(out).tobytes()).decode()
 open('src/shapes.js','w').write(f"// Generated by tools/make_shapes.py. x,y,z,size,tone per bead, 6 shapes.\nexport const COUNT={N}\nexport const DATA='{b}'\n")
