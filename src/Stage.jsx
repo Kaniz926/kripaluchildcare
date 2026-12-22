@@ -4,14 +4,14 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { COUNT, DATA } from './shapes.js'
 import { calm, PULSE, BREATH } from './time.js'
 
-// Four bead colours for each shape
+// Five bead colours for each shape
 const COLORS = [
-  ['#ffb43c', '#fff1d8', '#3a1020', '#d3123f'], // teddy bear
-  ['#e08a62', '#ffcbb0', '#ffcbb0', '#ffcbb0'], // newborn feet
-  ['#f5203f', '#ff9f8a', '#c3e6ff', '#c3e6ff'], // heart
-  ['#ff6f91', '#d11f55', '#fffdf4', '#fffdf4'], // lungs
-  ['#ffcf3d', '#c4501c', '#40190f', '#fff6e0'], // giraffe
-  ['#1fd1c1', '#ffffff', '#ffd23f', '#ffd23f'], // stethoscope
+  ['#d8986a', '#ee7f74', '#2a1512', '#e01b45', '#ffffff'], // sitting infant: skin, blush, hair and eyes, heart, onesie
+  ['#e08a62', '#ffcbb0', '#ffcbb0', '#ffcbb0', '#ffcbb0'], // newborn feet
+  ['#f5203f', '#ff9f8a', '#c3e6ff', '#c3e6ff', '#c3e6ff'], // heart
+  ['#ff6f91', '#d11f55', '#fffdf4', '#fffdf4', '#fffdf4'], // lungs
+  ['#ffcf3d', '#c4501c', '#40190f', '#fff6e0', '#fff6e0'], // giraffe
+  ['#1fd1c1', '#ffffff', '#ffd23f', '#ffd23f', '#ffd23f'], // stethoscope
 ]
 const TURN = [-.12, 0, -.2, 0, -.5, -.2]
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
@@ -19,10 +19,10 @@ const mix = (a, b, t) => a + (b - a) * t
 
 const HEAD = /* glsl */`
 attribute vec4 p0,p1,p2,p3,p4,p5,tone; attribute vec3 seed; attribute vec2 tone2;
-uniform float uT,uShape,uBurst,uCalm; uniform vec3 uCol[24],uRo,uRd; varying vec3 vBead;
+uniform float uT,uShape,uBurst,uCalm; uniform vec3 uCol[30],uRo,uRd; varying vec3 vBead;
 vec4 at(int i){return i==0?p0:i==1?p1:i==2?p2:i==3?p3:i==4?p4:p5;}
 float toneAt(int i){return i<4?tone[i]:tone2[i-4];}
-vec3 colAt(int i){float t=toneAt(i);int k=i*4;return mix(mix(mix(uCol[k],uCol[k+1],clamp(t,0.,1.)),uCol[k+2],clamp(t-1.,0.,1.)),uCol[k+3],clamp(t-2.,0.,1.));}
+vec3 colAt(int i){float t=toneAt(i);int k=i*5;return mix(mix(mix(mix(uCol[k],uCol[k+1],clamp(t,0.,1.)),uCol[k+2],clamp(t-1.,0.,1.)),uCol[k+3],clamp(t-2.,0.,1.)),uCol[k+4],clamp(t-3.,0.,1.));}
 vec3 live(int i,vec3 p){
   if(uCalm>.5)return p;
   if(i==2){float f=fract(uT*${PULSE.toFixed(3)}+p.y*.045);
@@ -30,7 +30,7 @@ vec3 live(int i,vec3 p){
     float low=(1.-smoothstep(-.6,1.,p.y));p*=1.+b*(.035+.05*low);float a=b*.1*low;p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz;}
   else if(i==3){float b=.5-.5*cos(uT*${(2 * Math.PI / BREATH).toFixed(4)});float s=smoothstep(.12,.5,abs(p.x));
     p.x*=1.+.1*b*s;p.z*=1.+.16*b*s;p.y-=.12*b*s*(1.-smoothstep(-1.2,.6,p.y));}
-  else if(i==0){float w=smoothstep(.82,1.02,-p.x),a=sin(uT*5.)*.32*w*smoothstep(-.3,.3,sin(uT*.9));vec2 o=vec2(-.8,.02);p.xy=o+mat2(cos(a),sin(a),-sin(a),cos(a))*(p.xy-o);
+  else if(i==0){float w=smoothstep(.86,1.02,-p.x),a=sin(uT*5.)*.32*w*smoothstep(-.3,.3,sin(uT*.9));vec2 o=vec2(-.8,.02);p.xy=o+mat2(cos(a),sin(a),-sin(a),cos(a))*(p.xy-o);
     float h=.07*sin(uT*1.1)*smoothstep(0.,.4,p.y);p.xy=mat2(cos(h),sin(h),-sin(h),cos(h))*p.xy;p.z*=1.+.03*sin(uT*2.)*(1.-smoothstep(-.4,.2,p.y));}
   else if(i==1){float s=sign(p.x),a=.2*sin(uT*2.3+s*1.4);p.y+=1.;p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;p.y-=1.;p.z+=.1*sin(uT*4.+p.x*6.)*smoothstep(.75,1.1,p.y);}
   else if(i==4){float n=smoothstep(-.3,1.6,p.y);p.x+=.14*n*sin(uT*1.2);p.z+=.1*n*sin(uT*.8);float l=smoothstep(.95,1.12,-p.x);p.z+=.16*l*sin(uT*3.);}
@@ -90,7 +90,7 @@ export default function Stage() {
 
     let raf, W = 1, H = 1, draw = () => {}
     const ptr = new THREE.Vector2(9, 9), soft = new THREE.Vector2(0, 0)
-    let burst = still ? 0 : 2.4, // the beads fly in and build the teddy on arrival
+    let burst = still ? 0 : 2.4, // the beads fly in and build the infant on arrival
        dead = []
     if (renderer) {
       renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); el.append(renderer.domElement)
@@ -109,7 +109,7 @@ export default function Stage() {
         for (let i = 0; i < COUNT; i++) {
           const o = (s * COUNT + i) * 5
           a[i * 4] = raw[o] / 12000; a[i * 4 + 1] = raw[o + 1] / 12000; a[i * 4 + 2] = raw[o + 2] / 12000; a[i * 4 + 3] = raw[o + 3] / 200000
-          if (s < 4) tone[i * 4 + s] = raw[o + 4] / 10000; else tone2[i * 2 + s - 4] = raw[o + 4] / 10000
+          if (s < 4) tone[i * 4 + s] = raw[o + 4] / 8000; else tone2[i * 2 + s - 4] = raw[o + 4] / 8000
         }
         g.setAttribute('p' + s, new THREE.InstancedBufferAttribute(a, 4))
       }
@@ -136,7 +136,7 @@ export default function Stage() {
           if (i < RING) {
             const an = i / RING * 6.2832 + t * .16, r = 1.86 + (a - .5) * .14
             lp.set(Math.cos(an) * r, (b - .5) * .12 + Math.sin(an * 3 + t) * .05, Math.sin(an) * r).applyEuler(tilt).multiplyScalar(k).add(mesh.position)
-            ls.setScalar((.018 + c * .03) * k)
+            ls.setScalar((.018 + c * .03) * k * clamp(now.shape * 1.5)) // the bracelet appears after the first screen, so the infant stays clear
           } else {
             lp.set(mesh.position.x + (a - .5) * vw * (wide ? .56 : 1) + Math.sin(t * .2 + d * 9) * .2 + soft.x * c * .3, ((b + t * .008 * (1 + d) + scrollY / innerHeight * .12 * (1 + c)) % 1 - .5) * vh * (wide ? 1.5 : .5) + (wide ? 0 : vh * .25), -2.5 + c * 4)
             ls.setScalar(.012 + d * d * .05)
