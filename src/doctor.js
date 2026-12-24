@@ -14,7 +14,7 @@ export const doctor = {
   photo, // src/assets/doctor.jpg
   cut, // the same photo without its background, for the first screen
   degrees: 'MBBS, MD (Pediatrics), Fellow (IAP) Neonatology',
-  about: 'Dr. Rath trained in general paediatrics at SCB Medical College, Cuttack, then worked in children’s heart units in New Delhi and Bengaluru. He has worked in Bhubaneswar’s hospitals since 2010 and now sees newborns and children at Kripalu Child Care.',
+  about: 'After completing his MD in Paediatrics at SCB Medical College, Cuttack, in 2008, Dr. Rath worked in paediatric cardiac centres in Delhi and Bengaluru. He moved to Bhubaneswar in 2010 and has since worked in all the corporate hospitals of Bhubaneswar, besides starting his own private clinic, Kripalu Child Care, in Sahid Nagar.',
   facts: [
     ['MBBS', 'SCB Medical College, Cuttack, 2003'],
     ['MD Paediatrics', 'SCB Medical College, Cuttack, 2008'],
