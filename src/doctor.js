@@ -57,9 +57,9 @@ export const chapters = [
     come: 'Come in if your baby sweats or gets breathless while feeding.',
   },
   {
-    id: 'lungs', shape: 3, side: 'left', field: '#073c5c', glow: '#10a3c6', edge: '#1a4fa3', title: 'Fever, cough and vaccines',
-    text: 'Small children catch many infections, and most pass on their own. The visit is to find the few that will not, and to keep vaccines on schedule.',
-    list: ['Fever and infections', 'Cough and wheezing', 'Loose motions and vomiting', 'Vaccination schedule'],
+    id: 'lungs', shape: 3, side: 'left', field: '#073c5c', glow: '#10a3c6', edge: '#1a4fa3', title: 'Fever, cough and allergies',
+    text: 'Small children catch many infections, and most pass on their own. The visit is to find the few that will not, and to address the causes of recurrent cold and cough.',
+    list: ['Fever and infections', 'Cough and wheezing', 'Loose motions and vomiting', 'Allergic skin conditions'],
     come: 'Come in if a fever lasts more than three days, or sooner if your child is drinking very little.',
   },
   {
