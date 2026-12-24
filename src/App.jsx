@@ -79,7 +79,7 @@ export default function App() {
     </header>
     <Rail />
     <main>
-      <section id="top" className="hero" data-shape="0" data-side="right" data-x="1.42" data-mx=".25" data-size=".8" data-msize=".92" {...field(0)}>
+      <section id="top" className="hero" data-shape="0" data-side="right" data-x="1.42" data-mx=".22" data-size=".8" data-msize=".92" {...field(0)}>
         <div className="copy">
           <Tip as="h1">Newborn and child specialist in Bhubaneswar</Tip>
           <div className="who"><b>{doctor.name}</b><span>{doctor.degrees}</span></div>
