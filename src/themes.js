@@ -1,6 +1,6 @@
 // Three light colour combinations. Change DEFAULT to pick the one everybody sees.
 // Any of them can be previewed by adding ?color=1, ?color=2 or ?color=3 to the address.
-export const DEFAULT = 1
+export const DEFAULT = 3
 const base = { '--paper': '#ffffff', '--panel': '#ffffff', '--urgent': '#d3173f' }
 export const themes = {
   1: { // Sky blue, sunshine yellow, cherry red
