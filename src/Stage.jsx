@@ -8,7 +8,7 @@ import { calm, PULSE, BREATH } from './time.js'
 const COLORS = [
   ['#ffb43c', '#fff1d8', '#3a1020', '#d3123f'], // teddy bear
   ['#e08a62', '#ffcbb0', '#ffcbb0', '#ffcbb0'], // newborn feet
-  ['#f5203f', '#ff9f8a', '#c3e6ff', '#c3e6ff'], // heart
+  ['#f5203f', '#ff9f8a', '#6aa6f2', '#6aa6f2'], // heart
   ['#ff6f91', '#d11f55', '#fffdf4', '#fffdf4'], // lungs
   ['#ffcf3d', '#c4501c', '#40190f', '#fff6e0'], // giraffe
   ['#1fd1c1', '#ffffff', '#ffd23f', '#ffd23f'], // stethoscope
@@ -81,11 +81,11 @@ export default function Stage() {
     }
     measure(); aim(); Object.assign(now, { shape: goal.shape, x: goal.x, mx: goal.mx, size: goal.size }); HUES.forEach(c => now[c].copy(goal[c]))
     const paint = (t = 0) => { const c = '#' + now.field.getHexString(); const r = document.documentElement.style
-      const l = .2126 * now.field.r + .7152 * now.field.g + .0722 * now.field.b, wide = innerWidth >= 820
+      const wide = innerWidth >= 820
       const dx = still ? 0 : Math.sin(t * .35) * 5, dy = still ? 0 : Math.cos(t * .28) * 6, H = k => '#' + now[k].getHexString()
       el.style.backgroundColor = c
       el.style.backgroundImage = `radial-gradient(circle at ${wide ? 50 + Math.min(1.12, now.x) * 25 + dx : 50 + dx}% ${wide ? 52 + dy : 26 + dy / 2}% in oklab, ${H('glow')}, transparent ${wide ? 40 : 36}vmax), radial-gradient(circle at ${wide ? 50 - now.x * 52 : 100 - dx}% ${wide ? 104 - dy : 0}% in oklab, ${H('edge')}, transparent ${wide ? 62 : 44}vmax)`
-      r.setProperty('--live', c); r.setProperty('--fg', l < .2 ? '#fff' : '#3a0b2b') }
+      r.setProperty('--live', c) }
     paint()
 
     let raf, W = 1, H = 1, draw = () => {}
@@ -128,7 +128,7 @@ export default function Stage() {
       // A loose bracelet of beads circling the shape, and a few drifting in front and behind
       const LOOSE = 150, RING = 96, extra = new THREE.InstancedMesh(ball, new THREE.MeshPhysicalMaterial({ roughness: .3, clearcoat: .6 }), LOOSE)
       const lm = new THREE.Matrix4(), lp = new THREE.Vector3(), lq = new THREE.Quaternion(), ls = new THREE.Vector3(), tilt = new THREE.Euler(.34, 0, -.3), rnd = Array.from({ length: LOOSE }, () => [Math.random(), Math.random(), Math.random(), Math.random()])
-      const pale = new THREE.Color('#fff3df'), gold = new THREE.Color('#ffc83d'), tint = new THREE.Color(); extra.frustumCulled = false; scene.add(extra)
+      const pale = new THREE.Color('#ff6f8f'), gold = new THREE.Color('#ffc83d'), tint = new THREE.Color(); extra.frustumCulled = false; scene.add(extra)
       const loose = (t, wide, vw, vh) => {
         const k = mesh.scale.x
         for (let i = 0; i < LOOSE; i++) {
@@ -141,13 +141,13 @@ export default function Stage() {
             lp.set(mesh.position.x + (a - .5) * vw * (wide ? .56 : 1) + Math.sin(t * .2 + d * 9) * .2 + soft.x * c * .3, ((b + t * .008 * (1 + d) + scrollY / innerHeight * .12 * (1 + c)) % 1 - .5) * vh * (wide ? 1.5 : .5) + (wide ? 0 : vh * .25), -2.5 + c * 4)
             ls.setScalar(.012 + d * d * .05)
           }
-          extra.setMatrixAt(i, lm.compose(lp, lq, ls)); extra.setColorAt(i, tint.copy(i % 3 ? now.glow : i % 2 ? gold : pale).lerp(pale, i % 3 ? .35 : 0))
+          extra.setMatrixAt(i, lm.compose(lp, lq, ls)); extra.setColorAt(i, tint.copy(i % 3 ? now.edge : i % 2 ? gold : pale))
         }
         extra.instanceMatrix.needsUpdate = true; extra.instanceColor.needsUpdate = true
       }
       // Soft shadow that grounds the shape
       const sc = document.createElement('canvas'); sc.width = sc.height = 128
-      const sx = sc.getContext('2d'), sg = sx.createRadialGradient(64, 64, 0, 64, 64, 64); sg.addColorStop(0, 'rgba(0,0,0,.75)'); sg.addColorStop(.5, 'rgba(0,0,0,.28)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); sx.fillStyle = sg; sx.fillRect(0, 0, 128, 128)
+      const sx = sc.getContext('2d'), sg = sx.createRadialGradient(64, 64, 0, 64, 64, 64); sg.addColorStop(0, 'rgba(18,48,100,.38)'); sg.addColorStop(.5, 'rgba(18,48,100,.13)'); sg.addColorStop(1, 'rgba(18,48,100,0)'); sx.fillStyle = sg; sx.fillRect(0, 0, 128, 128)
       const shade = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false })); scene.add(shade)
       const ray = new THREE.Raycaster(), inv = new THREE.Matrix4()
       draw = t => {

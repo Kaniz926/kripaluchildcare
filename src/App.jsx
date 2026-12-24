@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Stage from './Stage.jsx'
 import Booking from './Booking.jsx'
+import { field, theme } from './themes.js'
 import Vaccines from './Vaccines.jsx'
 import Logo from './Logo.jsx'
 import Portrait from './Portrait.jsx'
@@ -24,7 +25,7 @@ function Pulse() {
       const t = still ? .9 : ms / 1000
       x.clearRect(0, 0, w, h); x.beginPath()
       for (let i = 0; i <= w; i += 1.5) { const p = (((t - (w - i) / 260) * PULSE) % 1 + 1) % 1; x.lineTo(i, h * .7 - y(p) * h * .6) }
-      x.strokeStyle = '#ffd9a8'; x.lineWidth = 3; x.lineJoin = 'round'; x.stroke()
+      x.strokeStyle = theme.css['--red']; x.lineWidth = 3; x.lineJoin = 'round'; x.stroke()
     }
     const loop = ms => { raf = requestAnimationFrame(loop); if (seen) draw(ms) }
     const ro = new ResizeObserver(() => { size(); draw(performance.now()) }), io = new IntersectionObserver(e => { seen = e[0].isIntersecting })
@@ -78,7 +79,7 @@ export default function App() {
     </header>
     <Rail />
     <main>
-      <section id="top" className="hero" data-shape="0" data-side="right" data-x="1.42" data-mx=".25" data-size=".8" data-msize=".92" data-field="#4d0c3c" data-glow="#ee2f52" data-edge="#6a1a9c">
+      <section id="top" className="hero" data-shape="0" data-side="right" data-x="1.42" data-mx=".25" data-size=".8" data-msize=".92" {...field(0)}>
         <div className="copy">
           <Tip as="h1">Newborn and child specialist in Bhubaneswar</Tip>
           <div className="who"><b>{doctor.name}</b><span>{doctor.degrees}</span></div>
@@ -90,7 +91,7 @@ export default function App() {
       </section>
 
       {chapters.map(c => (
-        <section key={c.id} id={c.id} className={'chapter ' + (c.side === 'left' ? 'left' : 'right')} data-shape={c.shape} data-side={c.side} data-size="1" data-field={c.field} data-glow={c.glow} data-edge={c.edge} style={{ '--f': c.field }}>
+        <section key={c.id} id={c.id} className={'chapter ' + (c.side === 'left' ? 'left' : 'right')} data-shape={c.shape} data-side={c.side} data-size="1" {...field(c.shape)}>
           <div className="copy">
             <Tip>{c.title}</Tip>
             <p>{c.text}</p>
@@ -138,7 +139,7 @@ export default function App() {
         <div>{faqs.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </section>
 
-      <section id="book" className="chapter right book" data-shape="5" data-side="right" data-size="1.08" data-field="#4d0c3c" data-glow="#ee5a35" data-edge="#6a1a9c" style={{ '--f': '#4d0c3c' }}>
+      <section id="book" className="chapter right book" data-shape="5" data-side="right" data-size="1.08" {...field(5)}>
         <div className="copy"><Tip>Book a visit</Tip><p>Fill this in and send it to the clinic on WhatsApp.</p><Booking why={why} /></div>
       </section>
     </main>

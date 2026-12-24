@@ -45,25 +45,25 @@ export const doctor = {
 
 export const chapters = [
   {
-    id: 'newborn', shape: 1, side: 'left', field: '#2a1263', glow: '#8d5cf0', edge: '#a8346f', title: 'The first weeks',
+    id: 'newborn', shape: 1, side: 'left', title: 'The first weeks',
     text: 'New babies feed, sleep and breathe in ways that worry new parents. Some of it is normal, and some of it needs a neonatologist the same day.',
     list: ['Newborn check-ups', 'Babies born early or small', 'Jaundice', 'Feeding and weight gain'],
     come: 'A baby under 3 months with a temperature of 38°C (100.4°F) or more should be seen the same day.',
   },
   {
-    id: 'heart', shape: 2, side: 'right', field: '#0a2170', glow: '#2b80f5', edge: '#43157a', title: 'Children’s hearts',
+    id: 'heart', shape: 2, side: 'right', title: 'Children’s hearts',
     text: 'Most murmurs in children are harmless. Dr. Rath has worked in paediatric cardiology and cardiac intensive care, and can check whether your child’s needs a closer look.',
     list: ['Heart murmurs', 'Heart conditions from birth', 'Tiring or sweating during feeds', 'Follow-up after heart surgery'],
     come: 'Come in if your baby sweats or gets breathless while feeding.',
   },
   {
-    id: 'lungs', shape: 3, side: 'left', field: '#073c5c', glow: '#10a3c6', edge: '#1a4fa3', title: 'Fever, cough and allergies',
+    id: 'lungs', shape: 3, side: 'left', title: 'Fever, cough and allergies',
     text: 'Small children catch many infections, and most pass on their own. The visit is to find the few that will not, and to address the causes of recurrent cold and cough.',
     list: ['Fever and infections', 'Cough and wheezing', 'Loose motions and vomiting', 'Allergic skin conditions'],
     come: 'Come in if a fever lasts more than three days, or sooner if your child is drinking very little.',
   },
   {
-    id: 'growth', shape: 4, side: 'right', field: '#064034', glow: '#12a878', edge: '#0d5f7a', title: 'Growing and eating',
+    id: 'growth', shape: 4, side: 'right', title: 'Growing and eating',
     text: 'One weight tells you little. A line of them, plotted over months, shows whether a child is growing as they should and what to change on the plate.',
     list: ['Height and weight tracking', 'Starting solid food', 'Fussy eating', 'Underweight and overweight'],
     come: 'Come in if your child loses weight or stops gaining it.',
