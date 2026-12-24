@@ -63,7 +63,7 @@ function Career() {
   )
 }
 
-const links = [['#newborn', 'What he treats'], ['#vaccines', 'Vaccine planner'], ['#about', 'About'], ['#hours', 'Contact']]
+const links = [['#newborn', 'Our services'], ['#vaccines', 'Vaccination'], ['#about', 'Meet Dr. Rath'], ['#hours', 'Contact us']]
 
 export default function App() {
   const menu = useRef(null), [why, setWhy] = useState('')
