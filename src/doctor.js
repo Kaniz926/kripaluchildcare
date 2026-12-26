@@ -1,5 +1,5 @@
 import photo from './assets/doctor.jpg'
-import cut from './assets/doctor-cut.webp'
+import cut from './assets/doctor-coat.webp'
 
 // Change everything about the doctor here. Nothing else needs editing.
 export const doctor = {
@@ -7,12 +7,12 @@ export const doctor = {
   role: 'Paediatrician and neonatologist',
   city: 'Bhubaneswar',
   proof: [
-    ['Since 2008', 'treating children and newborns'],
+    ['Extensive clinical experience since 2008', 'treating children and newborns'],
     ['Gold medallist', 'Paediatrics, SCB Medical College'],
     ['Neonatology fellow', 'Indian Academy of Paediatrics'],
   ],
-  photo, // src/assets/doctor.jpg
-  cut, // the same photo without its background, for the first screen
+  photo, // blazer photo, in the Meet Dr. Rath section
+  cut, // white coat photo without its background, on the first screen
   degrees: 'MBBS, MD (Pediatrics), Fellow (IAP) Neonatology',
   about: 'After completing his MD in Paediatrics at SCB Medical College, Cuttack, in 2008, Dr. Rath worked in paediatric cardiac centres in Delhi and Bengaluru. He moved to Bhubaneswar in 2010 and has since worked in all the corporate hospitals of Bhubaneswar, besides starting his own private clinic, Kripalu Child Care, in Sahid Nagar.',
   facts: [
@@ -47,7 +47,7 @@ export const chapters = [
   {
     id: 'newborn', shape: 1, side: 'left', title: 'The first weeks',
     text: 'New babies feed, sleep and breathe in ways that worry new parents. Some of it is normal, and some of it needs a neonatologist the same day.',
-    list: ['Newborn check-ups', 'Babies born early or small', 'Jaundice', 'Feeding and weight gain'],
+    list: ['Newborn check-ups', 'Babies born early or small', 'Jaundice', 'Feeding and weight gain', 'Lactation counselling', 'Neonatal skin care'],
     come: 'A baby under 3 months with a temperature of 38°C (100.4°F) or more should be seen the same day.',
   },
   {
@@ -59,8 +59,8 @@ export const chapters = [
   {
     id: 'lungs', shape: 3, side: 'left', title: 'Fever, cough and allergies',
     text: 'Small children catch many infections, and most pass on their own. The visit is to find the few that will not, and to address the causes of recurrent cold and cough.',
-    list: ['Fever and infections', 'Cough and wheezing', 'Loose motions and vomiting', 'Allergic skin conditions'],
-    come: 'Come in if a fever lasts more than three days, or sooner if your child is drinking very little.',
+    list: ['Fever and infections', 'Cough and wheezing', 'Loose motions and vomiting', 'Allergic skin conditions', 'Allergic rhinitis', 'Childhood asthma'],
+    come: 'Come in if a fever lasts more than three days, or sooner if your child is having danger signs.',
   },
   {
     id: 'growth', shape: 4, side: 'right', title: 'Growing and eating',

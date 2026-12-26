@@ -85,7 +85,7 @@ export default function App() {
           <div className="who"><b>{doctor.name}</b><span>{doctor.degrees}</span></div>
           <div className="acts"><a className="btn" href="#book">Book a visit</a><a className="btn plain" href={tel}>Call {doctor.phone}</a></div>
         </div>
-        <img className="cut" src={doctor.cut} alt={doctor.name} width="456" height="626" />
+        <img className="cut" src={doctor.cut} alt={doctor.name} width="815" height="778" />
         <ul className="proof">{doctor.proof.map(([a, b]) => <li key={a}><b>{a}</b>{b}</li>)}</ul>
         <Pulse />
       </section>
@@ -123,7 +123,7 @@ export default function App() {
       </section>
 
       <section id="career" className="solid path">
-        <Tip>Children’s wards since 2008</Tip>
+        <Tip>Enriched journey of child care since 2008</Tip>
         <Career />
       </section>
 

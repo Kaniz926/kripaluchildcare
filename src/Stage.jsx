@@ -198,7 +198,7 @@ export default function Stage() {
         u.uT.value = still ? 0 : t; u.uShape.value = clamp(now.shape, 0, 4.9999); u.uBurst.value = burst
         const fit = wide ? Math.min(1, vw * .5 / 2.9) : Math.min(.62, vw * .8 / 2.6)
         mesh.scale.setScalar(fit * now.size)
-        mesh.position.set(wide ? now.x * vw * .235 : now.mx * vw, wide ? -.05 : vh * .215, 0)
+        mesh.position.set(wide ? now.x * vw * .235 : now.mx * vw, wide ? -.05 : vh * .215 + scrollY / H * vh * (1 - ease(.45, 1, now.shape)), 0) // on phones the baby scrolls away with the doctor, so it never sits behind the text
         const i = Math.floor(u.uShape.value), f = u.uShape.value - i
         mesh.rotation.set(-soft.y * .22, mix(TURN[i], TURN[i + 1] ?? 0, f) + soft.x * .5 + (still ? 0 : Math.sin(t * .45) * .22), 0)
         const show = baby ? (1 - ease(.02, .2, now.shape)) * (1 - ease(.3, .55, burst)) : 0
