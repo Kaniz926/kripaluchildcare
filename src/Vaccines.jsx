@@ -63,7 +63,7 @@ export default function Vaccines({ onBook }) {
         <ul>{list.map(([n, w, g]) => <li key={n}><b>{n}</b>{w}<span className={g === I ? 'iap' : g === U ? 'uip' : ''}>{g}</span></li>)}</ul>
       </div>
       <p className="basis">Based on the latest UIP and IAP immunization schedules. Dr. Rath will answer all your queries and clear up the myths about vaccination in different age groups.</p>
-      <small>UIP is the government programme, free at government centres. IAP is the Indian Academy of Paediatrics. Dates may differ for your child, especially if born early.</small>
+      <small>Dates may differ for your child, especially if born early.</small>
     </div>
   )
 }

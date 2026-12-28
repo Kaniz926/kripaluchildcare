@@ -6,7 +6,7 @@ import Vaccines from './Vaccines.jsx'
 import Logo from './Logo.jsx'
 import Portrait from './Portrait.jsx'
 import { chapters, doctor, faqs } from './doctor.js'
-import { BREATH, calm, PULSE, tel } from './time.js'
+import { calm, PULSE, tel } from './time.js'
 
 // Each word tips up in 3D. The text is always readable, only its angle moves.
 const Tip = ({ as: T = 'h2', children }) => (
@@ -35,12 +35,6 @@ function Pulse() {
   return <canvas className="pulse" ref={ref} aria-hidden="true" />
 }
 
-function BreathCue() {
-  const [inn, set] = useState(true)
-  useEffect(() => { if (calm()) return; const id = setInterval(() => set((performance.now() / 1000 / BREATH) % 1 < .5), 100); return () => clearInterval(id) }, [])
-  return calm() ? null : <p className="breath" aria-hidden="true"><b className={inn ? 'big' : ''} />{inn ? 'Breathe in' : 'Breathe out'} with the lungs</p>
-}
-
 // Beads down the side: where you are, and a way to jump
 function Rail() {
   const [on, set] = useState('top'), stops = [['top', 'Start'], ...chapters.map(c => [c.id, c.title])]
@@ -52,12 +46,12 @@ function Rail() {
 }
 
 function Career() {
-  const A = doctor.career[0][0], Z = 2026, W = Z - A
+  const A = doctor.career[0][0], Z = doctor.career.at(-1)[1] + 1, W = Z - A
   return (
-    <ol className="career">{doctor.career.map(([a, b, role, place]) => (
+    <ol className="career">{doctor.career.map(([a, b, role, place], i, all) => (
       <li key={a}>
-        <strong>{`${a} to ${b}`}</strong>
-        <div><i style={{ marginLeft: (a - A) / W * 100 + '%', width: (b - a) / W * 100 + '%' }} aria-hidden="true" /></div>
+        <strong>{a === b ? a : `${a} to ${b}`}</strong>
+        <div><i style={{ marginLeft: (a - A) / W * 100 + '%', width: ((all[i + 1]?.[0] ?? Z) - a) / W * 100 + '%' }} aria-hidden="true" /></div>
         <p><b>{place}</b>{role}</p>
       </li>))}
     </ol>
@@ -97,20 +91,19 @@ export default function App() {
             <p>{c.text}</p>
             <ul>{c.list.map(l => <li key={l}>{l}</li>)}</ul>
             <div className="come"><p>{c.come}</p><a href="#book" onClick={() => setWhy(c.title)}>Book for this</a></div>
-            {c.id === 'lungs' && <BreathCue />}
           </div>
         </section>
       ))}
+
+      <section id="vaccines" className="solid vaccines">
+        <div className="lead"><Tip>When is the next vaccine?</Tip><p>Enter the date of birth. You get every visit from birth to 16 years, with dates.</p></div>
+        <Vaccines onBook={setWhy} />
+      </section>
 
       <section className="solid urgent">
         <h2>Go to emergency now, do not wait for an appointment</h2>
         <p>Blue or grey lips, a struggle to breathe, a seizure, a baby who is limp or very hard to wake, or a rash that does not fade when pressed.</p>
         <div className="acts"><a className="btn" href="tel:108">Call 108 for an ambulance</a><a className="btn" href="tel:112">Call 112</a></div>
-      </section>
-
-      <section id="vaccines" className="solid vaccines">
-        <div className="lead"><Tip>When is the next vaccine?</Tip><p>Enter the date of birth. You get every visit from birth to 16 years, with dates.</p></div>
-        <Vaccines onBook={setWhy} />
       </section>
 
       <section id="about" className="solid about">
@@ -145,7 +138,7 @@ export default function App() {
     </main>
     <div className="dock"><a href={tel}>Call</a>{wa && <a href={wa} target="_blank" rel="noreferrer">WhatsApp</a>}<a href="#book">Book a visit</a></div>
     <footer className="solid">
-      <div><Logo /><p>{doctor.name}, {doctor.role.toLowerCase()}</p></div>
+      <div><Logo /><p><b>{doctor.name}</b>{doctor.role.map(r => <span key={r}><br />{r}</span>)}</p></div>
       <p>{doctor.address}<br />{doctor.landmark}</p>
       <p><a href={tel}>{doctor.phone}</a><br />Emergency: 108 or 112</p>
       <p className="fine">This website gives general information and does not replace a consultation.</p>

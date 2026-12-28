@@ -4,7 +4,7 @@ import cut from './assets/doctor-coat.webp'
 // Change everything about the doctor here. Nothing else needs editing.
 export const doctor = {
   name: 'Dr. Chittaranjan Rath',
-  role: 'Paediatrician and neonatologist',
+  role: ['Senior Consultant', 'Paediatrics and Neonatology'],
   city: 'Bhubaneswar',
   proof: [
     ['Extensive clinical experience since 2008', 'treating children and newborns'],
@@ -31,7 +31,8 @@ export const doctor = {
     [2010, 2013, 'Senior Registrar, Paediatrics', 'Apollo Hospital, Bhubaneswar'],
     [2013, 2018, 'Consultant, Paediatrics', 'Sparsh Hospital, Bhubaneswar'],
     [2018, 2021, 'Senior Consultant', 'Utkal Hospital, Bhubaneswar'],
-    [2021, 2026, 'Senior Consultant', 'AMRI and Manipal Hospital, Bhubaneswar'],
+    [2021, 2025, 'Senior Consultant', 'AMRI and Manipal Hospital, Bhubaneswar'],
+    [2026, 2026, 'Senior Consultant', 'Max Kalinga Hospital, Bhubaneswar'],
   ],
   phone: '+91 80930 63482',
   whatsapp: '918093063482', // country code + number, digits only. Empty hides WhatsApp.
@@ -46,7 +47,7 @@ export const doctor = {
 export const chapters = [
   {
     id: 'newborn', shape: 1, side: 'left', title: 'The first weeks',
-    text: 'New babies feed, sleep and breathe in ways that worry new parents. Some of it is normal, and some of it needs a neonatologist the same day.',
+    text: 'Newborn babies feed, sleep and breathe in ways that worry new parents. Some of it is normal, and some of it needs a neonatologist the same day.',
     list: ['Newborn check-ups', 'Babies born early or small', 'Jaundice', 'Feeding and weight gain', 'Lactation counselling', 'Neonatal skin care'],
     come: 'A baby under 3 months with a temperature of 38°C (100.4°F) or more should be seen the same day.',
   },
@@ -59,7 +60,7 @@ export const chapters = [
   {
     id: 'lungs', shape: 3, side: 'left', title: 'Fever, cough and allergies',
     text: 'Small children catch many infections, and most pass on their own. The visit is to find the few that will not, and to address the causes of recurrent cold and cough.',
-    list: ['Fever and infections', 'Cough and wheezing', 'Loose motions and vomiting', 'Allergic skin conditions', 'Allergic rhinitis', 'Childhood asthma'],
+    list: ['Fever and infections', 'Recurrent cough and wheezing', 'Loose motions and vomiting', 'Allergic skin conditions', 'Allergic rhinitis', 'Childhood asthma'],
     come: 'Come in if a fever lasts more than three days, or sooner if your child is having danger signs.',
   },
   {
