@@ -14,6 +14,8 @@ React + Three.js, built with Vite.
 
 ## Where it is live
 
-https://knowmindsmedia.com/kripalu-childcare/
+https://kripaluchildclinic.com/ (GitHub Pages, `gh-pages` branch of this repo. DNS is at GoDaddy.)
 
-Run `npm run build`, then copy everything in `dist/` into the `kripalu-childcare` folder of the `knowmindsmedia-site` repo and push.
+To publish: run `npm run build`, copy everything in `dist/` over the files in the `gh-pages` branch, keep `CNAME` and `.nojekyll`, and push. This repo must stay public for Pages on the free GitHub plan.
+
+Older copy: https://knowmindsmedia.com/kripalu-childcare/ (folder in the `knowmindsmedia-site` repo).
