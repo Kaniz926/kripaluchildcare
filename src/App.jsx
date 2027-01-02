@@ -141,7 +141,7 @@ export default function App() {
       <div><Logo /><p><b>{doctor.name}</b>{doctor.role.map(r => <span key={r}><br />{r}</span>)}</p></div>
       <p>{doctor.address}<br />{doctor.landmark}</p>
       <p><a href={tel}>{doctor.phone}</a><br />Emergency: 108 or 112</p>
-      <p className="fine">Developed by <a href="https://knowmindsmedia.com" target="_blank" rel="noopener">knowmindsmedia.com</a></p>
+      <p className="fine">Designed and developed by <a href="https://knowmindsmedia.com" target="_blank" rel="noopener">knowmindsmedia.com</a></p>
     </footer>
   </>)
 }
