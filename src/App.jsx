@@ -142,6 +142,7 @@ export default function App() {
       <p>{doctor.address}<br />{doctor.landmark}</p>
       <p><a href={tel}>{doctor.phone}</a><br />Emergency: 108 or 112</p>
       <p className="fine">This website gives general information and does not replace a consultation.</p>
+      <p className="fine">Developed by <a href="https://knowmindsmedia.com" target="_blank" rel="noopener">knowmindsmedia.com</a></p>
     </footer>
   </>)
 }
